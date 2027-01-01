@@ -17,22 +17,23 @@ pipeline {
             }
         }
 
-   stage('Python Setup') {
+  stage('Python Setup') {
     steps {
         sh '''
             export PATH="$HOME/.local/bin:$PATH"
 
             uv python install 3.11
-            uv venv --python 3.11 venv
+
+            uv venv --clear --python 3.11 venv
 
             . venv/bin/activate
 
             python --version
+
             uv pip install -r requirements.txt
         '''
     }
 }
-
         stage('Run Tests') {
             steps {
                 sh '''
